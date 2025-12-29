@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Birthday Vault</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+            <span class="progress-text" id="progress-text">0%</span>
+        </div>
+
+        <!-- Status Message -->
+        <p class="status-message" id="status-message">Your birthday message is locked. Prove you want it.</p>
+
+        <!-- Vault Card -->
+        <div class="vault-card" id="vault-card">
+
+            <!-- Lock Screen -->
+            <div class="screen active" id="screen-lock">
+                <div class="lock-icon" id="lock-icon">🔒</div>
+                <h1 class="vault-title">Birthday Vault</h1>
+                <p class="vault-subtitle">Something special awaits inside...</p>
+                <button class="btn-primary" id="btn-start">Unlock Your Birthday Message</button>
+            </div>
+
+            <!-- Challenge 1: Break the Lock -->
+            <div class="screen" id="screen-challenge1">
+                <h2 class="challenge-title">Challenge 1</h2>
+                <p class="challenge-desc">Break the Lock! Tap 10 times.</p>
+                <div class="tap-circle" id="click-target">
+                    <span class="tap-icon">🔐</span>
+                </div>
+                <div class="tap-counter" id="click-counter">0/10</div>
+                <div class="tap-progress-bar">
+                    <div class="tap-progress-fill" id="tap-progress"></div>
+                </div>
+            </div>
+
+            <!-- Challenge 2: Trivia -->
+            <div class="screen" id="screen-challenge2">
+                <h2 class="challenge-title">Challenge 2</h2>
+                <p class="challenge-desc">What makes a birthday truly special?</p>
+                <div class="options-grid">
+                    <button class="option-btn" data-answer="wrong">Free food 🍕</button>
+                    <button class="option-btn" data-answer="wrong">Getting older 👴</button>
+                    <button class="option-btn" data-answer="correct">Celebrating YOU 🎉</button>
+                    <button class="option-btn" data-answer="wrong">Cake calories don't count 🎂</button>
+                </div>
+                <p class="hint-text" id="hint2"></p>
+            </div>
+
+            <!-- Challenge 3: Candle Blow Out -->
+            <div class="screen" id="screen-challenge3">
+                <h2 class="challenge-title">Challenge 3</h2>
+                <p class="challenge-desc">Make a wish! Blow out the candles.</p>
+                <div class="candle-container" id="candle-container">
+                    <!-- Candles injected by JS or static -->
+                    <div class="candle">
+                        <div class="flame"></div>
+                        <div class="wick"></div>
+                        <div class="wax"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                        <div class="wick"></div>
+                        <div class="wax"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                        <div class="wick"></div>
+                        <div class="wax"></div>
+                    </div>
+                </div>
+                <p class="hint-text" id="hint3">Tap a candle to blow it out 🌬️</p>
+            </div>
+
+            <!-- Challenge 4: Find the Cake -->
+            <div class="screen" id="screen-challenge4">
+                <h2 class="challenge-title">Challenge 4</h2>
+                <p class="challenge-desc">Find the Cake! 🎂</p>
+                <div class="level-indicator">
+                    <span>Round <span id="cake-level">1</span>/3</span>
+                    <span>•</span>
+                    <span>Find the 🎂</span>
+                </div>
+                <div class="cake-grid" id="cake-grid">
+                    <!-- Grid injected by JS -->
+                </div>
+                <p class="hint-text" id="hint4">Tap the hidden cakes!</p>
+            </div>
+
+            <!-- Challenge 5: Emoji Puzzle -->
+            <div class="screen" id="screen-challenge5">
+                <h2 class="challenge-title">Challenge 5</h2>
+                <p class="challenge-desc">Decode this emoji equation:</p>
+                <div class="emoji-puzzle">
+                    <span class="emoji-item">🎂</span>
+                    <span class="emoji-operator">+</span>
+                    <span class="emoji-item">🎁</span>
+                    <span class="emoji-operator">+</span>
+                    <span class="emoji-item">🎉</span>
+                    <span class="emoji-operator">=</span>
+                    <span class="emoji-result">❓</span>
+                </div>
+                <input type="text" class="puzzle-input" id="puzzle-input" placeholder="Type your answer...">
+                <button class="btn-secondary" id="btn-submit">Submit Answer</button>
+                <p class="hint-text" id="hint5"></p>
+            </div>
+
+            <!-- Final Reveal -->
+            <div class="screen" id="screen-final">
+                <div class="unlock-badge">🔓</div>
+                <h2 class="reveal-title">VAULT UNLOCKED</h2>
+                <div class="birthday-message">
+                    <p class="message-fun">"Another year older, another level unlocked. Happy Birthday!^^"</p>
+                    <p class="message-forward">May this year bring you exactly what you didn't know you needed. Wish you
+                        the best and happiness as alwayss :pppp</p>
+                    <button class="btn-primary play-again" id="btn-play-again">🔄 Play Again</button>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+</body>
+
+</html>

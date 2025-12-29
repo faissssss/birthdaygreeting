@@ -1,0 +1,823 @@
+/* ===== CSS Variables ===== */
+:root {
+    --bg-dark: #0d0d1a;
+    --bg-gradient: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 50%, #16213e 100%);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --neon-purple: #a855f7;
+    --neon-gold: #fbbf24;
+    --neon-cyan: #22d3d3;
+    --neon-pink: #ec4899;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.5);
+    --success: #22c55e;
+    --error: #ef4444;
+}
+
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+/* ===== Confetti Canvas ===== */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* ===== Container ===== */
+.container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* ===== Progress Bar ===== */
+.progress-container {
+    width: 100%;
+    height: 12px;
+    background: var(--glass-bg);
+    border-radius: 20px;
+    position: relative;
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+    border-radius: 20px;
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 20px var(--neon-purple);
+}
+
+.progress-text {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--neon-cyan);
+}
+
+/* ===== Status Message ===== */
+.status-message {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    text-align: center;
+    min-height: 24px;
+    transition: all 0.3s ease;
+}
+
+/* ===== Vault Card ===== */
+.vault-card {
+    width: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    padding: 40px 30px;
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.vault-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+    animation: rotate-glow 10s linear infinite;
+}
+
+@keyframes rotate-glow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== Screens ===== */
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.4s ease;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Lock Screen ===== */
+.lock-icon {
+    font-size: 5rem;
+    animation: pulse-glow 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px var(--neon-gold));
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.vault-title {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--neon-gold), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.vault-subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+    border: none;
+    padding: 16px 32px;
+    border-radius: 50px;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(168, 85, 247, 0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: var(--glass-bg);
+    border: 2px solid var(--neon-cyan);
+    padding: 12px 28px;
+    border-radius: 50px;
+    color: var(--neon-cyan);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--neon-cyan);
+    color: var(--bg-dark);
+}
+
+/* ===== Challenge Styles ===== */
+.challenge-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.challenge-desc {
+    font-size: 1.1rem;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.hint-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    min-height: 24px;
+    transition: all 0.3s ease;
+}
+
+.hint-text.success {
+    color: var(--success);
+}
+
+.hint-text.error {
+    color: var(--error);
+}
+
+/* ===== Challenge 1: Break the Lock ===== */
+.challenge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(251, 191, 36, 0.15);
+    border: 1px solid var(--neon-gold);
+    color: var(--neon-gold);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.challenge-heading {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.challenge-subtext {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+}
+
+.tap-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #d4a017, #fbbf24);
+    border: 5px solid #b8860b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow:
+        0 0 30px rgba(251, 191, 36, 0.4),
+        inset 0 -4px 12px rgba(0, 0, 0, 0.2),
+        inset 0 4px 12px rgba(255, 255, 255, 0.2);
+    transition: transform 0.1s ease, box-shadow 0.2s ease;
+    user-select: none;
+}
+
+.tap-circle:hover {
+    box-shadow:
+        0 0 60px rgba(251, 191, 36, 0.6),
+        inset 0 -5px 15px rgba(0, 0, 0, 0.2),
+        inset 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+.tap-circle:active {
+    transform: scale(0.92);
+}
+
+.tap-circle.shake {
+    animation: shake 0.3s ease;
+}
+
+.tap-icon {
+    font-size: 3rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.tap-counter {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--neon-gold);
+    margin-top: 15px;
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+}
+
+.tap-progress-bar {
+    width: 100%;
+    max-width: 200px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.tap-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--neon-gold), #f59e0b);
+    border-radius: 10px;
+    transition: width 0.2s ease;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-8px) rotate(-2deg);
+    }
+
+    40% {
+        transform: translateX(8px) rotate(2deg);
+    }
+
+    60% {
+        transform: translateX(-6px) rotate(-1deg);
+    }
+
+    80% {
+        transform: translateX(6px) rotate(1deg);
+    }
+}
+
+.lock-emoji {
+    font-size: 3rem;
+}
+
+.click-counter {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--neon-gold);
+    margin-top: 8px;
+}
+
+/* ===== Challenge 2: Options ===== */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+}
+
+.option-btn {
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    padding: 16px 12px;
+    border-radius: 16px;
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.option-btn:hover {
+    border-color: var(--neon-purple);
+    background: rgba(168, 85, 247, 0.1);
+}
+
+.option-btn.correct {
+    border-color: var(--success);
+    background: rgba(34, 197, 94, 0.2);
+    animation: pulse-success 0.5s ease;
+}
+
+.option-btn.wrong {
+    border-color: var(--error);
+    animation: shake 0.4s ease;
+}
+
+@keyframes pulse-success {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* ===== Challenge 3: Candles ===== */
+.candle-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 30px 0;
+    min-height: 180px;
+}
+
+.candle {
+    position: relative;
+    width: 30px;
+    height: 100px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.candle:hover {
+    transform: scale(1.05);
+}
+
+.wax {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, #e2e8f0, #cbd5e1);
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    position: absolute;
+    bottom: 0;
+}
+
+/* Striped candles */
+.candle:nth-child(1) .wax {
+    background: repeating-linear-gradient(45deg, #a855f7, #a855f7 10px, #c084fc 10px, #c084fc 20px);
+}
+
+.candle:nth-child(2) .wax {
+    background: repeating-linear-gradient(45deg, #22d3d3, #22d3d3 10px, #67e8f9 10px, #67e8f9 20px);
+}
+
+.candle:nth-child(3) .wax {
+    background: repeating-linear-gradient(45deg, #fbbf24, #fbbf24 10px, #fcd34d 10px, #fcd34d 20px);
+}
+
+.wick {
+    width: 4px;
+    height: 12px;
+    background: #475569;
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.flame {
+    width: 16px;
+    height: 30px;
+    background: radial-gradient(ellipse at bottom, #fde047, #f97316);
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px #f59e0b, 0 0 40px #f59e0b;
+    animation: flicker 0.1s infinite alternate;
+    transform-origin: center bottom;
+}
+
+@keyframes flicker {
+    0% {
+        transform: translateX(-50%) skewX(-2deg) scaleY(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(-50%) skewX(2deg) scaleY(1.1);
+        opacity: 0.9;
+    }
+}
+
+.candle.out .flame {
+    display: none;
+}
+
+.candle.out .wick::after {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    width: 10px;
+    height: 20px;
+    background: radial-gradient(circle, rgba(200, 200, 200, 0.8) 0%, transparent 70%);
+    transform: translateX(-50%);
+    animation: smoke 1s forwards;
+}
+
+@keyframes smoke {
+    0% {
+        opacity: 0.8;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-30px) scale(2);
+    }
+}
+
+/* ===== Challenge 4: Find the Cake ===== */
+.level-indicator {
+    font-size: 0.9rem;
+    color: var(--neon-cyan);
+    margin-bottom: 10px;
+    font-weight: 600;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.cake-grid {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    max-width: 280px;
+    margin: 10px auto;
+    transition: all 0.3s ease;
+}
+
+.grid-3x3 {
+    grid-template-columns: repeat(3, 1fr);
+    aspect-ratio: 1/1;
+}
+
+.grid-4x4 {
+    grid-template-columns: repeat(4, 1fr);
+    aspect-ratio: 1/1;
+}
+
+.grid-5x5 {
+    grid-template-columns: repeat(5, 1fr);
+    aspect-ratio: 1/1;
+}
+
+.grid-item {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    user-select: none;
+}
+
+.grid-item:active {
+    transform: scale(0.9);
+}
+
+.grid-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--neon-purple);
+}
+
+/* Item Animations */
+.grid-item.found {
+    background: var(--neon-gold);
+    animation: found-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes found-pop {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.4);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+.grid-item.shake {
+    animation: shake 0.4s ease;
+    border-color: var(--error);
+}
+
+/* ===== Challenge 5: Emoji Puzzle ===== */
+.emoji-puzzle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Center content */
+    gap: 8px;
+    /* Slightly tighter gap */
+    font-size: 1.8rem;
+    /* Slightly smaller for better fit */
+    padding: 20px 10px;
+    background: var(--glass-bg);
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    flex-wrap: wrap;
+    /* Allow wrapping on very small phones */
+}
+
+.emoji-operator {
+    font-size: 1.5rem;
+    color: var(--neon-cyan);
+}
+
+.emoji-result {
+    animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.puzzle-input {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: 16px;
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    text-align: center;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.puzzle-input:focus {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+.puzzle-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* ===== Final Reveal ===== */
+#screen-final {
+    text-align: center;
+}
+
+.unlock-badge {
+    font-size: 3rem;
+    animation: unlock-spin 1s ease;
+    filter: drop-shadow(0 0 20px var(--success));
+}
+
+@keyframes unlock-spin {
+    0% {
+        transform: rotateY(0) scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        transform: rotateY(180deg) scale(1.2);
+    }
+
+    100% {
+        transform: rotateY(360deg) scale(1);
+        opacity: 1;
+    }
+}
+
+.reveal-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--neon-gold);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: glow-text 2s ease infinite;
+}
+
+@keyframes glow-text {
+
+    0%,
+    100% {
+        text-shadow: 0 0 20px var(--neon-gold);
+    }
+
+    50% {
+        text-shadow: 0 0 40px var(--neon-gold), 0 0 60px var(--neon-gold);
+    }
+}
+
+.birthday-message {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.message-fun {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--neon-purple);
+    font-style: italic;
+}
+
+.message-genuine {
+    font-size: 1rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.message-forward {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.message-closing {
+    font-size: 1rem;
+    color: var(--neon-cyan);
+    font-weight: 600;
+}
+
+.signature {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.play-again {
+    margin-top: 25px;
+}
+
+/* ===== Mobile Responsive ===== */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    .vault-card {
+        padding: 30px 20px;
+    }
+
+    .vault-title {
+        font-size: 1.7rem;
+    }
+
+    .lock-icon {
+        font-size: 4rem;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .emoji-puzzle {
+        font-size: 1.5rem;
+        padding: 15px;
+        gap: 8px;
+    }
+
+    .btn-primary {
+        padding: 14px 28px;
+        font-size: 0.95rem;
+    }
+}
